@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Угли — дровяная пицца с доставкой</title>
+<meta name="claude:search" content="Демо-сайт пиццерии «Угли» с доставкой: меню из шести пицц, корзина и форма заказа с именем, телефоном и адресом. Похож на современный сайт доставки еды. Сделан для портфолио, заказы никуда не отправляются.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf7;--ink:#1a2420;--muted:#5b6861;--card:#fff;--line:#e0ded6;--green:#12372a;--accent:#d92f21;--hero-ink:#f4f1e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a15;--ink:#eef0ea;--muted:#a3b0a8;--card:#172620;--line:#2a3c34;--green:#184533;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a15;--ink:#eef0ea;--muted:#a3b0a8;--card:#172620;--line:#2a3c34;--green:#184533;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Unbounded,"Arial Black",system-ui,sans-serif;margin:0;line-height:1.1}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero :focus-visible{outline-color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+.logo{font:700 1.4rem Unbounded,system-ui,sans-serif;letter-spacing:-.02em}
+.top small{color:var(--muted)}
+.hero{background:var(--green);color:var(--hero-ink)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding-top:48px;padding-bottom:48px}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.6rem);font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.hero p{max-width:46ch;margin:18px 0 26px;font-size:1.1rem;opacity:.92}
+.big{width:100%;max-width:340px;justify-self:center;transform:rotate(-8deg)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:.8em 1.3em;font:600 1rem Onest,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.small{padding:.55em 1em;font-size:.95rem}
+section.menu{padding:48px 0}
+section.menu h2{font-size:clamp(1.5rem,3.5vw,2.1rem);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 28px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 32px}
+.item{display:flex;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.pz{flex:0 0 96px;width:96px;height:96px}
+.item h3{font-size:1.1rem;margin-bottom:6px}
+.desc{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.buy{display:flex;align-items:center;gap:14px}
+.price{font-weight:600;font-size:1.1rem}
+footer{border-top:1px solid var(--line);padding:28px 0 110px;color:var(--muted);font-size:.9rem}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:5}
+.bar.on{display:flex}
+.bar .btn{pointer-events:auto;box-shadow:0 6px 24px rgba(0,0,0,.28);padding:.95em 1.6em}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:9}
+.scrim.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);overflow-y:auto;z-index:10;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility .25s}
+.drawer.open{transform:none;visibility:visible}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dhead h2{font-size:1.3rem}
+.icon{background:none;border:1px solid var(--line);color:var(--ink);width:40px;height:40px;border-radius:10px;font-size:1.1rem;cursor:pointer}
+.line{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.qty b{min-width:1.4em;text-align:center}
+.lp{min-width:5.5em;text-align:right;font-weight:600}
+.tot{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.tot div{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
+.tot .all{color:var(--ink);font-weight:600;font-size:1.15rem}
+.empty{color:var(--muted);padding:12px 0 20px}
+form{margin-top:18px}
+label{display:block;font-weight:500;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7em .8em}
+textarea{resize:vertical;min-height:70px}
+.err{display:block;color:#c0281c;font-size:.9rem;min-height:1.2em;margin-top:4px}
+@media (prefers-color-scheme:dark){.err{color:#ff8a7d}}
+form .btn{width:100%;margin-top:14px;padding:1em}
+#doneView h2{font-size:1.4rem;margin:20px 0 14px}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.big{max-width:200px;justify-self:start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <span class="logo">Угли</span>
+  <small>Доставка ежедневно с 11:00 до 23:00</small>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Дровяная пицца, горячей до самой двери</h1>
+      <p>Тесто на закваске, печь на дубовых дровах. Привозим за 40 минут, а от 1 500 ₽ доставка бесплатная.</p>
+      <a class="btn" href="#menu">Выбрать пиццу</a>
+    </div>
+    <div class="big" id="bigpizza" aria-hidden="true"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="menu" id="menu">
+    <h2>Меню</h2>
+    <p class="sub">Шесть пицц, диаметр 30 см. Каждую пекут после заказа.</p>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Демо-сайт для портфолио: меню и цены выдуманные, заказы никуда не отправляются.</div>
+</footer>
+
+<div class="bar" id="bar"><button class="btn" id="openCart" type="button"></button></div>
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="dhead"><h2 id="dtitle">Ваш заказ</h2><button class="icon" id="close" type="button" aria-label="Закрыть корзину">✕</button></div>
+  <div id="cartView">
+    <div id="lines"></div>
+    <div class="tot" id="tot"></div>
+    <form id="form" novalidate>
+      <label for="name">Имя</label>
+      <input id="name" name="name" autocomplete="name" placeholder="Как к вам обращаться">
+      <span class="err" id="e-name" aria-live="polite"></span>
+      <label for="phone">Телефон</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00">
+      <span class="err" id="e-phone" aria-live="polite"></span>
+      <label for="address">Адрес доставки</label>
+      <input id="address" name="address" autocomplete="street-address" placeholder="Улица, дом, квартира">
+      <span class="err" id="e-address" aria-live="polite"></span>
+      <label for="comment">Комментарий курьеру</label>
+      <textarea id="comment" name="comment" placeholder="Код домофона, этаж, удобное время"></textarea>
+      <button class="btn" id="submit" type="submit">Оформить заказ</button>
+    </form>
+  </div>
+  <div id="doneView" hidden></div>
+</aside>
+
+<script>
+var MENU=[
+ {id:1,name:'Маргарита',desc:'Томаты, моцарелла, свежий базилик',price:590,top:['#2f7d3b','#fff6dc']},
+ {id:2,name:'Пепперони',desc:'Острая колбаса, моцарелла, томатный соус',price:690,top:['#a3231c','#7d1a15']},
+ {id:3,name:'Четыре сыра',desc:'Моцарелла, горгонзола, пармезан, чеддер',price:750,top:['#fff3c4','#f0c75a','#9fb7d6']},
+ {id:4,name:'Грибная',desc:'Шампиньоны, лесные грибы, сливки, тимьян',price:650,top:['#c79a6b','#8a6240','#e9d8bd']},
+ {id:5,name:'Дьявола',desc:'Салями, халапеньо, красный лук, чили',price:720,top:['#b3261e','#f08a24','#3c8b3c']},
+ {id:6,name:'Ветчина и грибы',desc:'Ветчина, шампиньоны, моцарелла',price:680,top:['#e8a0a0','#c79a6b','#fff3c4']}
+];
+var FREE=1500,FEE=150,cart={};
+var $=function(s){return document.querySelector(s)};
+var fmt=function(n){return n.toLocaleString('ru-RU')+' ₽'};
+var count=function(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)};
+var total=function(){return MENU.reduce(function(s,p){return s+p.price*(cart[p.id]||0)},0)};
+var delivery=function(){return total()>=FREE?0:FEE};
+
+function pizzaSVG(seed,cols){
+  var s=seed*9301+49297,out='';
+  var rnd=function(){s=(s*9301+49297)%233280;return s/233280};
+  for(var i=0;i<14;i++){
+    var a=rnd()*6.283,r=Math.sqrt(rnd())*36;
+    out+='<circle cx="'+(60+r*Math.cos(a)).toFixed(1)+'" cy="'+(60+r*Math.sin(a)).toFixed(1)+'" r="'+(4+rnd()*3.5).toFixed(1)+'" fill="'+cols[i%cols.length]+'"/>';
+  }
+  return '<svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#c98a3d"/><circle cx="60" cy="60" r="51" fill="#d8402f"/><circle cx="60" cy="60" r="47" fill="#f2cf78" opacity=".85"/>'+out+'</svg>';
+}
+
+$('#bigpizza').innerHTML=pizzaSVG(5,['#a3231c','#2f7d3b','#fff3c4']);
+$('#list').innerHTML=MENU.map(function(p){
+  return '<article class="item"><div class="pz">'+pizzaSVG(p.id,p.top)+'</div><div><h3>'+p.name+'</h3><p class="desc">'+p.desc+'</p><div class="buy"><span class="price">'+fmt(p.price)+'</span><button class="btn small" type="button" data-add="'+p.id+'">В корзину</button></div></div></article>';
+}).join('');
+
+function update(){
+  var n=count(),html='';
+  MENU.forEach(function(p){
+    var q=cart[p.id];if(!q)return;
+    html+='<div class="line"><span>'+p.name+'</span><span class="qty"><button type="button" data-dec="'+p.id+'" aria-label="Убрать одну: '+p.name+'">−</button><b>'+q+'</b><button type="button" data-inc="'+p.id+'" aria-label="Добавить одну: '+p.name+'">+</button></span><span class="lp">'+fmt(p.price*q)+'</span></div>';
+  });
+  $('#lines').innerHTML=n?html:'<p class="empty">Корзина пуста. Добавьте пиццу из меню.</p>';
+  $('#tot').innerHTML=n?'<div><span>Пицца</span><span>'+fmt(total())+'</span></div><div><span>Доставка</span><span>'+(delivery()?fmt(delivery()):'бесплатно')+'</span></div><div class="all"><span>Итого</span><span>'+fmt(total()+delivery())+'</span></div>':'';
+  $('#tot').hidden=!n;
+  $('#submit').disabled=!n;
+  $('#bar').classList.toggle('on',n>0);
+  $('#openCart').textContent='Корзина, '+n+' шт. на '+fmt(total());
+}
+
+var lastFocus=null;
+function openDrawer(){lastFocus=document.activeElement;$('#drawer').classList.add('open');$('#scrim').classList.add('on');$('#close').focus()}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#scrim').classList.remove('on');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t)return;
+  var d=t.dataset;
+  if(d.add||d.inc){var id=d.add||d.inc;cart[id]=(cart[id]||0)+1;update()}
+  else if(d.dec){cart[d.dec]=(cart[d.dec]||1)-1;if(cart[d.dec]<1)delete cart[d.dec];update()}
+});
+$('#openCart').addEventListener('click',openDrawer);
+$('#close').addEventListener('click',closeDrawer);
+$('#scrim').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#drawer').classList.contains('open'))closeDrawer()});
+
+// Здесь позже будет отправка заказа на сервер, который перешлёт его в Telegram.
+function sendOrder(order){return new Promise(function(r){setTimeout(function(){r(order)},600)})}
+
+$('#form').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!count())return;
+  var f=new FormData(e.target),v={name:f.get('name').trim(),phone:f.get('phone').trim(),address:f.get('address').trim(),comment:f.get('comment').trim()};
+  var errs={};
+  if(v.name.length<2)errs.name='Введите имя';
+  if(v.phone.replace(/\D/g,'').length<10)errs.phone='Введите номер полностью, минимум 10 цифр';
+  if(v.address.length<6)errs.address='Укажите улицу, дом и квартиру';
+  ['name','phone','address'].forEach(function(k){$('#e-'+k).textContent=errs[k]||''});
+  var bad=Object.keys(errs)[0];
+  if(bad){$('#'+bad).focus();return}
+  var order={id:1000+Math.floor(Math.random()*9000),name:v.name,phone:v.phone,address:v.address,comment:v.comment,
+    items:MENU.filter(function(p){return cart[p.id]}).map(function(p){return{name:p.name,qty:cart[p.id],sum:p.price*cart[p.id]}}),
+    sum:total(),delivery:delivery()};
+  var btn=$('#submit');btn.disabled=true;btn.textContent='Отправляем…';
+  sendOrder(order).then(function(){
+    var dv=$('#doneView');
+    dv.innerHTML='<h2 tabindex="-1" id="dh"></h2><p id="d1"></p><p id="d2"></p><button class="btn" type="button" id="again">Вернуться к меню</button>';
+    $('#dh').textContent='Заказ № '+order.id+' принят';
+    $('#d1').textContent='Сумма с доставкой: '+fmt(order.sum+order.delivery)+'. Курьер привезёт заказ по адресу: '+order.address+'.';
+    $('#d2').textContent='Если появятся вопросы, мы позвоним на номер '+order.phone+'.';
+    $('#again').addEventListener('click',closeDrawer);
+    $('#cartView').hidden=true;dv.hidden=false;$('#dh').focus();
+    cart={};e.target.reset();btn.textContent='Оформить заказ';update();
+  });
+});
+
+$('#drawer').addEventListener('transitionend',function(){
+  if(!$('#drawer').classList.contains('open')){$('#cartView').hidden=false;$('#doneView').hidden=true}
+});
+update();
+</script>
+</body>
+</html>
